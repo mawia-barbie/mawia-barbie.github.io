@@ -24,4 +24,5 @@ package-lock.json
 
 # Misc
 _sass/vendors
+/model (3).glb
 assets/js/dist

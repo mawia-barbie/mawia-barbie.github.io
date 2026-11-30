@@ -1,1124 +1,494 @@
-<!-- REVAMPED PORTFOLIO: MAUVE TERMINAL THEME -->
-{% assign default_password = "hunt2025" %}
-<div class="portfolio-root">
-  <div class="container-terminal">
+<!-- ─────────────────────────────────────────────────────────────
+     HOME — light editorial hero (100svh)
+     Existing avatar: /assets/models/grace-avatar.glb (clip "Walking")
+     ───────────────────────────────────────────────────────────── -->
+{% assign avatar_model_path = "/assets/models/grace-avatar.glb" %}
+{% assign avatar_model = site.static_files | where: "path", avatar_model_path | first %}
 
-    <!-- ─── HERO: NAME + ROLES ─── -->
-    <section class="hero-section" id="hero">
-      <div class="hero-frame">
-        <div class="hero-glow-orb hero-glow-orb--1" aria-hidden="true"></div>
-        <div class="hero-glow-orb hero-glow-orb--2" aria-hidden="true"></div>
-        <div class="hero-identity">
-          <div class="hero-glitch-wrapper">
-            <h1 class="hero-name" data-text="Grace Mawia">Grace Mawia</h1>
-          </div>
-          <div class="hero-status">
-            <span class="hero-status-dot"></span>
-            <span class="hero-status-text">Available for Opportunities</span>
-          </div>
-          <div class="hero-divider"><span></span><span class="hero-divider-dot"></span><span></span></div>
-          <div class="hero-roles">
-            <span class="hero-role-badge soc"><span class="hero-badge-icon">◈</span> SOC Analyst</span>
-            <span class="hero-role-badge ctf"><span class="hero-badge-icon">◈</span> CTF Player</span>
-            <span class="hero-role-badge dfir"><span class="hero-badge-icon">◈</span> DFIR Specialist</span>
-          </div>
-          <p class="hero-tagline">"Hunt threats. Analyze evidence. Defend forward."</p>
-          <p class="hero-sub-summary">
-            Focused on SOC operations, digital forensics, and threat detection.<br>
-            Driven by curiosity, hands-on learning, and a passion for solving complex security challenges.
-          </p>
-          <div class="hero-cta-row">
-            <a href="/categories/" class="hero-cta"><span class="hero-cta-arrow">→</span> View Projects</a>
-            <a href="/about/" class="hero-cta hero-cta--ghost">About Me</a>
-          </div>
-        </div>
-      </div>
-    </section>
+<main class="gm-hero" id="hero">
+  <!-- decorative four-point sparkles -->
+  <span class="gm-sparkle gm-sparkle--1" aria-hidden="true"></span>
+  <span class="gm-sparkle gm-sparkle--2" aria-hidden="true"></span>
+  <span class="gm-sparkle gm-sparkle--3" aria-hidden="true"></span>
+  <span class="gm-sparkle gm-sparkle--4" aria-hidden="true"></span>
+  <span class="gm-sparkle gm-sparkle--5" aria-hidden="true"></span>
 
-    <!-- ─── HTB ROOMS (directly below name) ─── -->
-    <section class="section-block" id="htb-rooms">
-      <div class="section-header">
-        <span class="section-badge">// hack_the_box</span>
-        <h2>HTB_Pwned.sys</h2>
-      </div>
-      <div class="htb-grid">
+  <section class="gm-intro" aria-labelledby="gm-title">
+    <ul class="gm-pills" aria-label="Roles">
+      <li class="gm-pill gm-pill--hot">Cybersecurity</li>
+      <li class="gm-pill gm-pill--blue">SOC Analyst</li>
+      <li class="gm-pill gm-pill--blush">DFIR</li>
+      <li class="gm-pill gm-pill--yellow">CTF Player</li>
+    </ul>
 
-        <!-- Meow - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Meow</h4>
-          <div class="htb-tags">
-            <span>Telnet</span><span>Nmap</span><span>Enumeration</span>
-          </div>
-          <p>Basic network enumeration and remote access via Telnet to obtain the flag.</p>
-        </div>
+    <h1 class="gm-title" id="gm-title">
+      <span class="gm-title-line1">Security,</span>
+      <span class="gm-title-line2">now with a creative edge.</span>
+      <svg class="gm-squiggle" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path
+          d="M2 9 L18 4 L34 9 L50 4 L66 9 L82 4 L98 9 L114 4 L130 9 L146 4 L162 9 L178 4 L194 9 L210 4 L226 9 L242 4 L258 9 L274 4 L290 9 L306 4 L318 8"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </h1>
 
-        <!-- Fawn - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Fawn</h4>
-          <div class="htb-tags">
-            <span>FTP</span><span>Anonymous</span><span>Enumeration</span>
-          </div>
-          <p>FTP anonymous authentication and information disclosure via misconfigured file sharing.</p>
-        </div>
+    <p class="gm-bio">
+      I'm Grace, a cybersecurity specialist. I hunt threats, dissect evidence, and turn messy logs into
+      stories that make sense — with a pink keyboard and a purple terminal.
+    </p>
 
-        <!-- Dancing - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Dancing</h4>
-          <div class="htb-tags">
-            <span>SMB</span><span>Windows</span><span>Share Discovery</span>
-          </div>
-          <p>SMB share enumeration and remote directory navigation to retrieve exposed data.</p>
-        </div>
-
-        <!-- Redeemer - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Redeemer</h4>
-          <div class="htb-tags">
-            <span>Redis</span><span>Database</span><span>Enumeration</span>
-          </div>
-          <p>Connected to an exposed Redis instance and extracted sensitive stored data.</p>
-        </div>
-
-        <!-- Appointment - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Appointment</h4>
-          <div class="htb-tags">
-            <span>SQLi</span><span>Web</span><span>Auth Bypass</span>
-          </div>
-          <p>SQL Injection in login form to bypass authentication and access restricted functionality.</p>
-        </div>
-
-        <!-- Sequel - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Sequel</h4>
-          <div class="htb-tags">
-            <span>MySQL</span><span>SQL</span><span>Enumeration</span>
-          </div>
-          <p>MySQL misconfiguration allowing unauthenticated database enumeration and flag retrieval.</p>
-        </div>
-
-        <!-- Crocodile - Released -->
-        <div class="htb-card released">
-          <div class="htb-card-head">
-            <span class="htb-diff easy">Easy</span>
-            <span class="htb-status released-label">Released</span>
-          </div>
-          <h4>Crocodile</h4>
-          <div class="htb-tags">
-            <span>FTP</span><span>Gobuster</span><span>Web</span>
-          </div>
-          <p>FTP anonymous login, credential discovery, directory fuzzing, and admin panel access.</p>
-        </div>
-
-
-
-      </div>
-    </section>
-
-    <!-- moved to about page -->
-
-    <!-- ─── FOOTER ─── -->
-    <footer class="portfolio-footer">
-      <div class="footer-glow" aria-hidden="true"></div>
-      <div class="footer-inner">
-        <div class="footer-main">
-          <span class="footer-copy"><span class="footer-prompt">❯</span> © 2025 Grace Mawia <span class="footer-sep">//</span> <span class="footer-highlight">CYBER_SENTINEL</span></span>
-          <span class="footer-quote">"The only truly secure system is one that is powered off — and even then I have my doubts."</span>
-        </div>
-        <nav class="footer-nav">
-          <a href="#" class="footer-link"><span class="footer-link-arrow">~</span> GitHub</a>
-          <a href="#" class="footer-link"><span class="footer-link-arrow">~</span> LinkedIn</a>
-          <a href="#" class="footer-link"><span class="footer-link-arrow">~</span> TryHackMe</a>
-          <a href="#" class="footer-link"><span class="footer-link-arrow">~</span> HackTheBox</a>
-        </nav>
-      </div>
-    </footer>
-
-  </div>
-</div>
-
-<!-- ─── PASSWORD MODAL ─── -->
-<div class="password-overlay" id="password-overlay" role="dialog" aria-modal="true" aria-label="Enter password to unlock writeup">
-  <div class="password-modal">
-    <div class="password-modal-header">
-      <span class="material-symbols-outlined" aria-hidden="true">lock</span>
-      <span>Restricted Writeup</span>
+    <div class="gm-controls">
+      <a
+        class="gm-icon-btn"
+        href="https://github.com/mawia-barbie"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Grace on GitHub"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8a5 5 0 0 0-.1-3.7s-1.2-.4-4 1.5a13.4 13.4 0 0 0-7 0C6.1.7 4.9 1.1 4.9 1.1A5 5 0 0 0 4.8 4.8 5.4 5.4 0 0 0 3.3 8.6c0 5.4 3.3 6.6 6.4 6.9A3.4 3.4 0 0 0 8.7 18v4" />
+        </svg>
+      </a>
+      <a class="gm-icon-btn" href="mailto:mawiag411@gmail.com" aria-label="Email Grace">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <rect x="2.5" y="4.5" width="19" height="15" rx="2.5" />
+          <path d="m3.5 6.5 8.5 6.5 8.5-6.5" />
+        </svg>
+      </a>
+      <a
+        class="gm-linkedin-btn"
+        href="https://www.linkedin.com/in/grace-mawia-9b8340269/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Grace Mawia on LinkedIn"
+      >
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
+          <path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z" />
+        </svg>
+      </a>
     </div>
-    <p class="password-desc">This room is still active on HTB. Enter the shared password to access the writeup.</p>
-    <div class="password-input-group">
-      <label for="password-input" class="sr-only">Password</label>
-      <input type="password" id="password-input" placeholder="Enter password..." autocomplete="off" />
-      <button id="password-submit">Unlock</button>
-    </div>
-    <p class="password-error" id="password-error" role="alert">Incorrect password. Try again.</p>
-    <button class="password-close" id="password-close">Cancel</button>
-  </div>
-</div>
+  </section>
 
-<!-- ─── PASSWORD UNLOCK MODAL CONTENT (hidden, shown when unlocked) ─── -->
-<div class="writeup-reveal" id="writeup-reveal" role="dialog" aria-modal="true" aria-label="Writeup unlocked">
-  <div class="writeup-reveal-inner">
-    <span class="material-symbols-outlined" style="color:var(--mauve);font-size:32px;" aria-hidden="true">lock_open</span>
-    <h3>Writeup Unlocked</h3>
-    <p id="writeup-reveal-text">You now have access to this writeup. Please don't share it publicly while the room is active.</p>
-    <a href="#" id="writeup-reveal-link" class="writeup-link">Read Writeup →</a>
-    <button class="writeup-close-btn" id="writeup-close-btn">Close</button>
-  </div>
-</div>
+  <section class="gm-stage" aria-label="3D avatar of Grace">
+    <div class="gm-bubble" role="note">Hi, I'm Grace, a cybersecurity specialist.</div>
+
+    <div class="gm-stage-inner">
+      <div class="gm-ground" aria-hidden="true"></div>
+
+      <div class="gm-placeholder" id="gm-placeholder">
+        <svg class="gm-figure" viewBox="0 0 120 220" role="presentation" focusable="false" aria-hidden="true">
+          <circle cx="60" cy="38" r="21" fill="#ffd7e6" />
+          <path d="M60 62c-21 0-34 13-36 33l-4 57h19l3 50h36l3-50h19l-4-57c-2-20-15-33-36-33z" fill="#ffd7e6" />
+        </svg>
+        <p class="gm-placeholder-text" id="gm-avatar-note">Loading avatar…</p>
+      </div>
+
+      {% if avatar_model %}
+      <model-viewer
+        id="grace-avatar"
+        class="gm-model"
+        src="{{ avatar_model_path | relative_url }}"
+        alt="3D avatar of Grace Mawia walking, wearing glasses and a pink outfit"
+        autoplay
+        animation-name="Walking"
+        environment-image="neutral"
+        shadow-intensity="0.65"
+        shadow-softness="1"
+        exposure="1.05"
+        interaction-prompt="none"
+        touch-action="pan-y"
+        loading="eager"
+        reveal="auto"
+      ></model-viewer>
+      {% endif %}
+    </div>
+  </section>
+</main>
 
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap');
+  .gm-hero {
+    --ink: #2d1b24;
+    --plum: #4a1230;
+    --magenta: #d6156f;
+    --hot: #ff2f8e;
 
-.portfolio-root {
-  width: 100%;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 10% 10%, rgba(201,160,220,0.03), transparent 6%),
-    radial-gradient(circle at 90% 90%, rgba(201,160,220,0.03), transparent 12%),
-    linear-gradient(180deg, #07060b, var(--bg-dark, #0f0d1a));
-}
-
-.container-terminal {
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 80px 36px 40px;
-}
-
-/* ── Hero Section ── */
-.hero-section {
-  margin-bottom: 48px;
-}
-
-.hero-frame {
-  position: relative;
-  border: 1px solid rgba(201, 160, 220, 0.12);
-  border-radius: 16px;
-  padding: 48px 40px 40px;
-  background:
-    radial-gradient(ellipse at 30% 0%, rgba(201,160,220,0.06), transparent 60%),
-    radial-gradient(ellipse at 70% 100%, rgba(34,211,238,0.03), transparent 50%),
-    rgba(201, 160, 220, 0.02);
-  overflow: hidden;
-  animation: heroFramePulse 6s ease-in-out infinite;
-}
-
-@keyframes heroFramePulse {
-  0%, 100% { border-color: rgba(201, 160, 220, 0.12); }
-  50% { border-color: rgba(201, 160, 220, 0.25); }
-}
-
-.hero-glow-orb {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(80px);
-  pointer-events: none;
-  opacity: 0.5;
-}
-.hero-glow-orb--1 {
-  width: 300px; height: 300px;
-  top: -100px; left: -60px;
-  background: radial-gradient(circle, rgba(201,160,220,0.15), transparent 70%);
-  animation: orbFloat1 8s ease-in-out infinite;
-}
-.hero-glow-orb--2 {
-  width: 250px; height: 250px;
-  bottom: -80px; right: -40px;
-  background: radial-gradient(circle, rgba(34,211,238,0.1), transparent 70%);
-  animation: orbFloat2 10s ease-in-out infinite;
-}
-
-@keyframes orbFloat1 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(20px, 15px); }
-}
-@keyframes orbFloat2 {
-  0%, 100% { transform: translate(0, 0); }
-  50% { transform: translate(-15px, -20px); }
-}
-
-.hero-identity {
-  text-align: center;
-  position: relative;
-  z-index: 2;
-}
-
-/* Status pill */
-.hero-status {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  padding: 6px 18px;
-  border-radius: 100px;
-  border: 1px solid rgba(39, 201, 63, 0.2);
-  background: rgba(39, 201, 63, 0.05);
-  margin: 16px auto 0;
-  width: fit-content;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: #27c93f;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
-}
-.hero-status-dot {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: #27c93f;
-  animation: statusPulse 2s ease-in-out infinite;
-  box-shadow: 0 0 8px rgba(39, 201, 63, 0.5);
-}
-@keyframes statusPulse {
-  0%, 100% { opacity: 1; box-shadow: 0 0 8px rgba(39, 201, 63, 0.5); }
-  50% { opacity: 0.4; box-shadow: 0 0 2px rgba(39, 201, 63, 0.2); }
-}
-.hero-status-text {
-  font-weight: 500;
-}
-
-/* Glitch name */
-.hero-glitch-wrapper {
-  position: relative;
-  display: inline-block;
-}
-
-.hero-name {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 4.2rem;
-  font-weight: 800;
-  color: var(--mauve-light, #e6c8f0);
-  margin: 0;
-  letter-spacing: 6px;
-  text-transform: uppercase;
-  text-shadow:
-    0 0 10px rgba(201, 160, 220, 0.5),
-    0 0 30px rgba(201, 160, 220, 0.3),
-    0 0 80px rgba(201, 160, 220, 0.15),
-    0 0 120px rgba(201, 160, 220, 0.05);
-  position: relative;
-}
-
-.hero-name::before,
-.hero-name::after {
-  content: attr(data-text);
-  position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  opacity: 0;
-}
-.hero-name::before {
-  color: #22d3ee;
-  clip-path: inset(20% 0 60% 0);
-}
-.hero-name::after {
-  color: #ff5f56;
-  clip-path: inset(60% 0 10% 0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .hero-name {
-    animation: heroGlitch 4s infinite;
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: clamp(20px, 3vw, 52px);
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: clamp(88px, 11vh, 124px) clamp(20px, 5.5vw, 80px) clamp(32px, 6vh, 60px);
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 48% 44% at 94% 4%, rgba(255, 190, 213, 0.8), transparent 70%),
+      radial-gradient(ellipse 42% 40% at 2% 98%, rgba(255, 214, 230, 0.62), transparent 72%),
+      radial-gradient(ellipse 54% 42% at 86% 102%, rgba(255, 197, 148, 0.6), transparent 72%),
+      radial-gradient(ellipse 72% 72% at 50% 44%, #fffaf3 0%, #fff7f0 58%, #fff3ea 100%);
   }
-  .hero-name::before {
-    animation: heroGlitchShift 3s infinite;
+
+  /* ── sparkles ── */
+  .gm-sparkle {
+    position: absolute;
+    z-index: 0;
+    width: 18px;
+    height: 18px;
+    background: #ff9cc4;
+    opacity: 0.6;
+    clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    animation: gmTwinkle 5.5s ease-in-out infinite;
+    pointer-events: none;
   }
-  .hero-name::after {
-    animation: heroGlitchShift 2.5s infinite reverse;
+  .gm-sparkle--1 { top: 15%; left: 39%; width: 22px; height: 22px; animation-delay: 0s; }
+  .gm-sparkle--2 { top: 26%; right: 7%; width: 14px; height: 14px; animation-delay: 1.1s; }
+  .gm-sparkle--3 { bottom: 18%; left: 6%; width: 16px; height: 16px; animation-delay: 2.2s; }
+  .gm-sparkle--4 { top: 58%; left: 53%; width: 12px; height: 12px; animation-delay: 3.1s; }
+  .gm-sparkle--5 { bottom: 10%; right: 40%; width: 20px; height: 20px; animation-delay: 4s; }
+
+  @keyframes gmTwinkle {
+    0%, 100% { opacity: 0.55; transform: rotate(0deg) scale(1); }
+    50% { opacity: 0.18; transform: rotate(18deg) scale(0.82); }
   }
-}
 
-@keyframes heroGlitch {
-  0%, 90%, 100% { transform: translate(0); }
-  91% { transform: translate(-2px, 1px); }
-  92% { transform: translate(2px, -1px); }
-  93% { transform: translate(-1px, 2px); }
-  94% { transform: translate(0); }
-}
-@keyframes heroGlitchShift {
-  0%, 7%, 100% { opacity: 0; }
-  4% { opacity: 0.6; }
-  5% { opacity: 0.3; }
-  6% { opacity: 0.7; }
-}
+  /* ── left column ── */
+  .gm-intro {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+  }
 
-/* Role title */
-.hero-role-title {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 15px;
-  font-weight: 500;
-  color: rgba(196, 176, 204, 0.6);
-  margin: 8px 0 0;
-  letter-spacing: 4px;
-  text-transform: uppercase;
-}
+  .gm-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 0 clamp(22px, 3.4vh, 34px);
+    padding: 0;
+    list-style: none;
+  }
+  .gm-pill {
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .gm-pill--hot { background: var(--hot); color: #fff; }
+  .gm-pill--blue { background: #d9e8ff; }
+  .gm-pill--blush { background: #ffd9e7; }
+  .gm-pill--yellow { background: #fff0b8; }
 
-/* Divider */
-.hero-divider {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  margin: 20px 0;
-}
-.hero-divider span:first-child,
-.hero-divider span:last-child {
-  width: 60px;
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201,160,220,0.3), transparent);
-}
-.hero-divider-dot {
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--mauve);
-  opacity: 0.5;
-}
+  .gm-title {
+    margin: 0;
+    font-weight: 400;
+    color: var(--plum);
+  }
+  .gm-title-line1 {
+    display: block;
+    font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+    font-size: clamp(3.1rem, 7vw, 6.6rem);
+    font-weight: 400;
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+  }
+  .gm-title-line2 {
+    display: block;
+    margin-top: 0.14em;
+    font-family: "Playfair Display", "Georgia", "Times New Roman", serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(1.85rem, 4.2vw, 3.9rem);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    color: var(--magenta);
+  }
+  .gm-squiggle {
+    display: block;
+    width: min(300px, 82%);
+    height: 12px;
+    margin-top: 10px;
+    color: var(--ink);
+    overflow: visible;
+  }
 
-/* Role badges */
-.hero-roles {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 0;
-  flex-wrap: wrap;
-}
+  .gm-bio {
+    max-width: 460px;
+    margin: clamp(18px, 3vh, 26px) 0 0;
+    color: #4d3a43;
+    font-size: clamp(14px, 1.1vw, 16.5px);
+    line-height: 1.7;
+  }
 
-.hero-role-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  padding: 8px 20px;
-  border-radius: 8px;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  font-weight: 600;
-  transition: all 0.3s ease;
-  cursor: default;
-}
-.hero-badge-icon {
-  font-size: 10px;
-  opacity: 0.7;
-}
+  /* ── neo-brutalist controls ── */
+  .gm-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: clamp(22px, 3.6vh, 34px);
+  }
+  .gm-icon-btn,
+  .gm-linkedin-btn {
+    background: #fffdfa;
+    border: 1.5px solid var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+    color: var(--ink);
+    transition: transform 150ms ease, box-shadow 150ms ease, background 150ms ease;
+  }
+  .gm-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    text-decoration: none;
+  }
+  .gm-icon-btn svg {
+    width: 19px;
+    height: 19px;
+  }
+  .gm-linkedin-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    text-decoration: none;
+  }
+  .gm-linkedin-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+  .gm-icon-btn:hover,
+  .gm-linkedin-btn:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+  .gm-icon-btn:active,
+  .gm-linkedin-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  .gm-icon-btn:focus-visible,
+  .gm-linkedin-btn:focus-visible {
+    outline: 2px solid var(--magenta);
+    outline-offset: 3px;
+  }
 
-.hero-role-badge.soc {
-  color: #22d3ee;
-  border: 1px solid rgba(34, 211, 238, 0.25);
-  background: rgba(34, 211, 238, 0.06);
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.05);
-}
-.hero-role-badge.soc:hover {
-  background: rgba(34, 211, 238, 0.12);
-  border-color: rgba(34, 211, 238, 0.5);
-  box-shadow: 0 0 30px rgba(34, 211, 238, 0.12);
-  transform: translateY(-3px);
-}
+  /* ── right column: avatar stage ── */
+  .gm-stage {
+    position: relative;
+    z-index: 1;
+    justify-self: end;
+    align-self: center;
+    width: 100%;
+    max-width: 580px;
+    height: clamp(460px, 74svh, 720px);
+  }
 
-.hero-role-badge.ctf {
-  color: #27c93f;
-  border: 1px solid rgba(39, 201, 63, 0.25);
-  background: rgba(39, 201, 63, 0.06);
-  box-shadow: 0 0 20px rgba(39, 201, 63, 0.05);
-}
-.hero-role-badge.ctf:hover {
-  background: rgba(39, 201, 63, 0.12);
-  border-color: rgba(39, 201, 63, 0.5);
-  box-shadow: 0 0 30px rgba(39, 201, 63, 0.12);
-  transform: translateY(-3px);
-}
+  .gm-bubble {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 4;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: min(100%, 430px);
+    padding: 12px 22px;
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    background: #fffdfa;
+    box-shadow: 3px 3px 0 var(--ink);
+    color: var(--ink);
+    font-size: clamp(12.5px, 1.05vw, 15px);
+    font-weight: 600;
+    line-height: 1.35;
+    text-align: center;
+    animation: gmBob 5s ease-in-out infinite;
+  }
+  .gm-bubble::after {
+    content: "";
+    position: absolute;
+    left: 56%;
+    bottom: -10px;
+    z-index: -1;
+    width: 16px;
+    height: 16px;
+    background: #fffdfa;
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    transform: translateX(-50%) rotate(45deg);
+  }
 
-.hero-role-badge.dfir {
-  color: var(--mauve, #c9a0dc);
-  border: 1px solid rgba(201, 160, 220, 0.25);
-  background: rgba(201, 160, 220, 0.06);
-  box-shadow: 0 0 20px rgba(201, 160, 220, 0.05);
-}
-.hero-role-badge.dfir:hover {
-  background: rgba(201, 160, 220, 0.12);
-  border-color: rgba(201, 160, 220, 0.5);
-  box-shadow: 0 0 30px rgba(201, 160, 220, 0.12);
-  transform: translateY(-3px);
-}
+  @keyframes gmBob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -6px); }
+  }
 
-.hero-tagline {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
-  color: rgba(196, 176, 204, 0.6);
-  margin-top: 24px;
-  font-style: italic;
-  letter-spacing: 0.5px;
-}
+  .gm-stage-inner {
+    position: absolute;
+    inset: 30px 0 0;
+  }
 
-.hero-sub-summary {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 15px;
-  line-height: 1.8;
-  color: rgba(196, 176, 204, 0.7);
-  margin: 20px auto 0;
-  max-width: 560px;
-  text-align: center;
-}
+  .gm-ground {
+    position: absolute;
+    left: 50%;
+    bottom: 1%;
+    z-index: 0;
+    width: 64%;
+    height: 28px;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(214, 21, 111, 0.22), rgba(255, 170, 120, 0.16) 55%, transparent 76%);
+    filter: blur(6px);
+    pointer-events: none;
+  }
 
-/* CTA buttons */
-.hero-cta-row {
-  display: flex;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 28px;
-}
-.hero-cta {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  font-weight: 600;
-  padding: 12px 28px;
-  border-radius: 8px;
-  text-decoration: none !important;
-  letter-spacing: 1px;
-  transition: all 0.3s ease;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-}
-.hero-cta-arrow {
-  transition: transform 0.3s ease;
-}
-.hero-cta:hover .hero-cta-arrow {
-  transform: translateX(4px);
-}
+  .gm-model {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    opacity: 0;
+    transition: opacity 500ms ease;
+    --poster-color: transparent;
+    --progress-bar-color: transparent;
+  }
+  .gm-model::part(default-progress-bar) {
+    display: none;
+  }
+  .gm-stage.is-live .gm-model { opacity: 1; }
 
-/* Primary CTA */
-.hero-cta:not(.hero-cta--ghost) {
-  color: #0d0b14 !important;
-  background: linear-gradient(135deg, var(--mauve), var(--mauve-light));
-  border: 1px solid var(--mauve);
-  box-shadow: 0 0 24px rgba(201, 160, 220, 0.2), 0 4px 16px rgba(201, 160, 220, 0.15);
-}
-.hero-cta:not(.hero-cta--ghost):hover {
-  box-shadow: 0 0 40px rgba(201, 160, 220, 0.35), 0 8px 32px rgba(201, 160, 220, 0.2);
-  transform: translateY(-3px);
-}
+  .gm-placeholder {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: opacity 400ms ease, visibility 400ms ease;
+  }
+  .gm-figure {
+    width: 132px;
+    opacity: 0.55;
+  }
+  .gm-placeholder-text {
+    margin: 0;
+    color: #a3848f;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+  .gm-stage.is-live .gm-placeholder {
+    opacity: 0;
+    visibility: hidden;
+  }
 
-/* Ghost CTA */
-.hero-cta--ghost {
-  color: var(--mauve) !important;
-  background: transparent;
-  border: 1px solid rgba(201, 160, 220, 0.25);
-}
-.hero-cta--ghost:hover {
-  background: rgba(201, 160, 220, 0.08);
-  border-color: rgba(201, 160, 220, 0.5);
-  box-shadow: 0 0 24px rgba(201, 160, 220, 0.1);
-  transform: translateY(-3px);
-}
-
-/* ── Section Block ── */
-.section-block {
-  margin-bottom: 60px;
-}
-
-.section-header {
-  margin-bottom: 28px;
-}
-.section-badge {
-  display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: rgba(201, 160, 220, 0.3);
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.section-header h2 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--mauve-light) !important;
-  margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  border-left: 3px solid var(--mauve);
-  padding-left: 16px;
-}
-
-/* ── HTB Cards ── */
-.htb-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 18px;
-}
-
-.htb-card {
-  background: rgba(201, 160, 220, 0.02);
-  border: 1px solid rgba(201, 160, 220, 0.06);
-  border-radius: 10px;
-  padding: 20px;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
-.htb-card::before {
-  content: '';
-  position: absolute;
-  top: 0; left: 0;
-  width: 3px;
-  height: 100%;
-  background: var(--mauve);
-  opacity: 0.3;
-  transition: opacity 0.3s;
-}
-.htb-card:hover::before { opacity: 0.8; }
-.htb-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 48px rgba(201, 160, 220, 0.06);
-  border-color: rgba(201, 160, 220, 0.15);
-}
-
-.htb-card-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-.htb-diff {
-  padding: 2px 8px;
-  border-radius: 4px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border: 1px solid;
-}
-.htb-diff.easy {
-  color: #27c93f;
-  border-color: rgba(39, 201, 63, 0.3);
-  background: rgba(39, 201, 63, 0.06);
-}
-
-.htb-status {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-.htb-status.released-label { color: rgba(39, 201, 63, 0.6); }
-.htb-status.locked-label { color: #ffbd2e; }
-
-.htb-card h4 {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 1.1rem;
-  color: var(--mauve-light) !important;
-  margin: 0 0 10px 0;
-}
-
-.htb-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px;
-  margin-bottom: 10px;
-}
-.htb-tags span {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 9px;
-  padding: 2px 7px;
-  border-radius: 4px;
-  background: rgba(201, 160, 220, 0.05);
-  border: 1px solid rgba(201, 160, 220, 0.08);
-  color: rgba(196, 176, 204, 0.7);
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.htb-card p {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 0 0 14px 0;
-  line-height: 1.5;
-}
-
-.htb-link {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--mauve) !important;
-  text-decoration: none !important;
-  transition: all 0.2s;
-}
-.htb-link:hover {
-  color: var(--mauve-light) !important;
-  padding-left: 4px;
-}
-
-.htb-unlock-btn {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  padding: 8px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 189, 46, 0.2);
-  background: rgba(255, 189, 46, 0.04);
-  color: #ffbd2e;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  letter-spacing: 0.5px;
-}
-.htb-unlock-btn:hover {
-  background: rgba(255, 189, 46, 0.1);
-  border-color: rgba(255, 189, 46, 0.4);
-  box-shadow: 0 0 20px rgba(255, 189, 46, 0.06);
-}
-
-.htb-card.locked {
-  border-color: rgba(255, 189, 46, 0.08);
-}
-.htb-card.locked::before {
-  background: #ffbd2e;
-}
-
-/* ── Footer ── */
-.portfolio-footer {
-  margin-top: 60px;
-  padding: 40px 0 24px;
-  border-top: 1px solid rgba(201, 160, 220, 0.08);
-  position: relative;
-  overflow: hidden;
-}
-
-.footer-glow {
-  position: absolute;
-  top: -60px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80%;
-  max-width: 600px;
-  height: 120px;
-  background: radial-gradient(ellipse, rgba(201, 160, 220, 0.04), transparent 70%);
-  pointer-events: none;
-}
-
-.footer-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  flex-wrap: wrap;
-  gap: 20px;
-  position: relative;
-  z-index: 2;
-}
-
-.footer-main {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.footer-copy {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  color: var(--muted, #c4b0cc);
-  letter-spacing: 0.5px;
-}
-
-.footer-prompt {
-  color: var(--mauve, #c9a0dc);
-  margin-right: 4px;
-}
-
-.footer-sep {
-  color: rgba(196, 176, 204, 0.25);
-  margin: 0 4px;
-}
-
-.footer-highlight {
-  color: var(--mauve-light, #e6c8f0);
-  font-weight: 600;
-}
-
-.footer-quote {
-  font-size: 12px;
-  font-style: italic;
-  color: rgba(196, 176, 204, 0.35);
-  max-width: 420px;
-  line-height: 1.5;
-}
-
-.footer-nav {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.footer-link {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: rgba(196, 176, 204, 0.5) !important;
-  text-decoration: none !important;
-  text-transform: uppercase;
-  letter-spacing: 1.5px;
-  padding: 6px 14px;
-  border-radius: 6px;
-  border: 1px solid rgba(201, 160, 220, 0.06);
-  background: rgba(201, 160, 220, 0.02);
-  transition: all 0.25s ease;
-}
-
-.footer-link:hover {
-  color: var(--mauve-light, #e6c8f0) !important;
-  background: rgba(201, 160, 220, 0.06);
-  border-color: rgba(201, 160, 220, 0.15);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(201, 160, 220, 0.06);
-  letter-spacing: 2px;
-}
-
-.footer-link-arrow {
-  color: var(--mauve, #c9a0dc);
-  margin-right: 3px;
-  opacity: 0.6;
-}
-
-.footer-link:hover .footer-link-arrow {
-  opacity: 1;
-}
-
-/* ── Password Modal ── */
-.password-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 9000;
-  background: rgba(7, 6, 11, 0.85);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-.password-overlay.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.password-modal {
-  background: #13101a;
-  border: 1px solid rgba(201, 160, 220, 0.12);
-  border-radius: 12px;
-  padding: 32px;
-  width: min(400px, 90vw);
-  box-shadow: 0 0 60px rgba(201, 160, 220, 0.06);
-  text-align: center;
-}
-
-.password-modal-header {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 14px;
-  color: #ffbd2e;
-  margin-bottom: 12px;
-}
-.password-modal-header span:first-child { font-size: 20px !important; }
-
-.password-desc {
-  font-size: 13px;
-  color: rgba(196, 176, 204, 0.6);
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-
-.password-input-group {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-.password-input-group input {
-  flex: 1;
-  background: rgba(201, 160, 220, 0.04);
-  border: 1px solid rgba(201, 160, 220, 0.12);
-  border-radius: 6px;
-  padding: 10px 14px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  color: #e6e1e5;
-  outline: none;
-  transition: border-color 0.2s;
-}
-.password-input-group input:focus {
-  border-color: rgba(201, 160, 220, 0.3);
-}
-.password-input-group input::placeholder {
-  color: rgba(196, 176, 204, 0.3);
-}
-.password-input-group button {
-  padding: 10px 18px;
-  border-radius: 6px;
-  border: 1px solid rgba(201, 160, 220, 0.15);
-  background: rgba(201, 160, 220, 0.06);
-  color: var(--mauve);
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 12px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.password-input-group button:hover {
-  background: rgba(201, 160, 220, 0.12);
-  border-color: rgba(201, 160, 220, 0.3);
-}
-
-.password-error {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: #ff5f56;
-  display: none;
-  margin: 8px 0;
-}
-.password-error.show { display: block; }
-
-.password-close {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: rgba(196, 176, 204, 0.4);
-  background: none;
-  border: none;
-  cursor: pointer;
-  margin-top: 8px;
-  transition: color 0.2s;
-}
-.password-close:hover { color: var(--muted); }
-
-/* ── Writeup Reveal Modal ── */
-.writeup-reveal {
-  position: fixed;
-  inset: 0;
-  z-index: 9001;
-  background: rgba(7, 6, 11, 0.85);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.3s ease, visibility 0.3s ease;
-}
-.writeup-reveal.active {
-  opacity: 1;
-  visibility: visible;
-}
-
-.writeup-reveal-inner {
-  background: #13101a;
-  border: 1px solid rgba(201, 160, 220, 0.12);
-  border-radius: 12px;
-  padding: 36px;
-  width: min(400px, 90vw);
-  box-shadow: 0 0 60px rgba(201, 160, 220, 0.06);
-  text-align: center;
-}
-.writeup-reveal-inner h3 {
-  font-family: 'JetBrains Mono', monospace;
-  color: var(--mauve-light) !important;
-  margin: 12px 0 8px;
-  font-size: 1.1rem;
-}
-.writeup-reveal-inner p {
-  font-size: 13px;
-  color: rgba(196, 176, 204, 0.6);
-  margin-bottom: 20px;
-  line-height: 1.5;
-}
-
-.writeup-link {
-  display: inline-block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 13px;
-  padding: 10px 24px;
-  border-radius: 6px;
-  background: rgba(201, 160, 220, 0.08);
-  border: 1px solid rgba(201, 160, 220, 0.15);
-  color: var(--mauve) !important;
-  text-decoration: none !important;
-  transition: all 0.2s;
-  margin-bottom: 12px;
-}
-.writeup-link:hover {
-  background: rgba(201, 160, 220, 0.15);
-  box-shadow: 0 0 24px rgba(201, 160, 220, 0.06);
-}
-
-.writeup-close-btn {
-  display: block;
-  width: 100%;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  color: rgba(196, 176, 204, 0.4);
-  background: none;
-  border: 1px solid rgba(201, 160, 220, 0.06);
-  border-radius: 6px;
-  padding: 8px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-.writeup-close-btn:hover {
-  background: rgba(201, 160, 220, 0.04);
-  color: var(--muted);
-}
-
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0,0,0,0);
-  white-space: nowrap;
-  border: 0;
-}
-
-/* ── Responsive ── */
-@media (max-width: 820px) {
-  .container-terminal { padding: 80px 16px 20px; }
-  .hero-frame { padding: 36px 24px 32px; }
-  .hero-name { font-size: 2.6rem; letter-spacing: 3px; }
-  .hero-role-title { font-size: 13px; letter-spacing: 3px; }
-  .hero-role-badge { font-size: 11px; padding: 7px 16px; }
-  .hero-tagline { font-size: 12px; }
-  .hero-sub-summary { font-size: 13px; }
-  .hero-cta { font-size: 12px; padding: 10px 22px; }
-  .section-header h2 { font-size: 1.2rem; }
-  .footer-inner { flex-direction: column; text-align: center; align-items: center; }
-  .footer-nav { justify-content: center; }
-}
-
-@media (max-width: 480px) {
-  .hero-frame { padding: 28px 16px 24px; }
-  .hero-name { font-size: 1.8rem; letter-spacing: 1px; }
-  .hero-role-title { font-size: 11px; letter-spacing: 2px; }
-  .hero-roles { gap: 8px; }
-  .hero-role-badge { font-size: 9px; padding: 5px 12px; letter-spacing: 1px; }
-  .hero-cta-row { flex-direction: column; align-items: center; gap: 10px; }
-  .hero-cta { width: 100%; max-width: 240px; justify-content: center; }
-  .hero-status { font-size: 10px; padding: 5px 14px; }
-}
-</style>
-
-<script>
-(function() {
-  'use strict';
-
-  const DEFAULT_PASSWORD = '{{ default_password }}';
-
-  // ── Password Protection ──
-  const passwordOverlay = document.getElementById('password-overlay');
-  const passwordInput = document.getElementById('password-input');
-  const passwordSubmit = document.getElementById('password-submit');
-  const passwordError = document.getElementById('password-error');
-  const passwordClose = document.getElementById('password-close');
-  const writeupReveal = document.getElementById('writeup-reveal');
-  const writeupCloseBtn = document.getElementById('writeup-close-btn');
-
-  let currentRoom = '';
-
-  // Unlock buttons
-  document.querySelectorAll('.htb-unlock-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
-      currentRoom = btn.dataset.room || 'unknown';
-      if (passwordOverlay) {
-        passwordOverlay.classList.add('active');
-        if (passwordInput) {
-          passwordInput.value = '';
-          passwordInput.focus();
-        }
-        if (passwordError) passwordError.classList.remove('show');
-      }
-    });
-  });
-
-  function checkPassword() {
-    var entered = passwordInput ? passwordInput.value : '';
-    if (entered === DEFAULT_PASSWORD) {
-      if (passwordOverlay) passwordOverlay.classList.remove('active');
-      if (passwordError) passwordError.classList.remove('show');
-      if (writeupReveal) {
-        writeupReveal.classList.add('active');
-        var textEl = document.getElementById('writeup-reveal-text');
-        if (textEl) {
-          textEl.textContent = currentRoom.charAt(0).toUpperCase() + currentRoom.slice(1) + ' writeup unlocked! Please keep this confidential while the room is active on HTB.';
-        }
-        var linkEl = document.getElementById('writeup-reveal-link');
-        if (linkEl) {
-          linkEl.href = '/writeups/htb/' + currentRoom + '/';
-        }
-      }
-    } else {
-      if (passwordError) passwordError.classList.add('show');
-      if (passwordInput) {
-        passwordInput.value = '';
-        passwordInput.focus();
-      }
+  /* ── responsive ── */
+  @media (max-width: 1024px) {
+    .gm-hero {
+      grid-template-columns: 1fr;
+      gap: 10px;
+      min-height: auto;
+      padding-top: 92px;
+    }
+    .gm-intro {
+      max-width: 620px;
+    }
+    .gm-stage {
+      justify-self: center;
+      height: clamp(360px, 54svh, 480px);
+      max-width: 440px;
+      margin-top: 6px;
+    }
+    .gm-bubble {
+      max-width: 94%;
     }
   }
 
-  if (passwordSubmit) {
-    passwordSubmit.addEventListener('click', checkPassword);
-  }
-  if (passwordInput) {
-    passwordInput.addEventListener('keydown', function(e) {
-      if (e.key === 'Enter') checkPassword();
-    });
-  }
-  if (passwordClose) {
-    passwordClose.addEventListener('click', function() {
-      if (passwordOverlay) passwordOverlay.classList.remove('active');
-      if (passwordError) passwordError.classList.remove('show');
-    });
-  }
-  if (writeupCloseBtn) {
-    writeupCloseBtn.addEventListener('click', function() {
-      if (writeupReveal) writeupReveal.classList.remove('active');
-    });
+  @media (max-width: 560px) {
+    .gm-hero {
+      padding: 84px 20px 36px;
+    }
+    .gm-stage {
+      height: 380px;
+    }
+    .gm-bubble {
+      padding: 10px 16px;
+      font-size: 12px;
+    }
+    .gm-stage-inner {
+      inset: 26px 0 0;
+    }
   }
 
-  if (passwordOverlay) {
-    passwordOverlay.addEventListener('click', function(e) {
-      if (e.target === passwordOverlay) {
-        passwordOverlay.classList.remove('active');
-        if (passwordError) passwordError.classList.remove('show');
+  @media (prefers-reduced-motion: reduce) {
+    .gm-bubble,
+    .gm-sparkle {
+      animation: none !important;
+    }
+  }
+</style>
+
+{% if avatar_model %}
+<script type="module">
+  import "{{ '/assets/js/model-viewer.min.js' | relative_url }}";
+
+  const stage = document.querySelector(".gm-stage");
+  const model = document.getElementById("grace-avatar");
+  const note = document.getElementById("gm-avatar-note");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (model) {
+    customElements.whenDefined("model-viewer").then(function () {
+      model.addEventListener(
+        "load",
+        function () {
+          stage.classList.add("is-live");
+          if (reducedMotion.matches) model.pause();
+        },
+        { once: true }
+      );
+
+      model.addEventListener(
+        "error",
+        function () {
+          stage.classList.add("is-error");
+          if (note) note.textContent = "Avatar unavailable";
+          model.remove();
+        },
+        { once: true }
+      );
+    });
+
+    reducedMotion.addEventListener("change", function (event) {
+      if (!model.isLoaded) return;
+      if (event.matches) {
+        model.pause();
+      } else {
+        model.play();
       }
     });
   }
-  if (writeupReveal) {
-    writeupReveal.addEventListener('click', function(e) {
-      if (e.target === writeupReveal) {
-        writeupReveal.classList.remove('active');
-      }
-    });
-  }
-
-})();
 </script>
+{% endif %}

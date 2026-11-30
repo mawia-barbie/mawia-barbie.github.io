@@ -3,6 +3,7 @@ title: Categories
 icon: fas fa-th-large
 order: 2
 layout: home
+sticker: true
 ---
 
 <div class="categories-root" style="min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:80px 20px 40px; width:100%;">
@@ -10,7 +11,7 @@ layout: home
 
     <div class="term-section-header" style="margin-bottom:36px;">
       <span class="term-section-badge">// archives</span>
-      <h1>Project_Archive.db</h1>
+      <h1 class="sticker-title" data-sticker>Project_Archive.db</h1>
       <p class="term-section-desc">Projects and writeups grouped by category. Select a category to explore.</p>
     </div>
 
@@ -22,7 +23,7 @@ layout: home
           <span class="material-symbols-outlined cat-panel-icon">security</span>
           <span class="cat-panel-num">01</span>
         </div>
-        <h3 class="cat-panel-title">Home SOC Lab <span class="cat-status-badge">● Active</span></h3>
+        <h3 class="cat-panel-title" data-sticker-label="Home SOC Lab"><span class="sticker-subtitle" data-sticker>Home SOC Lab</span> <span class="cat-status-badge">● Active</span></h3>
         <p class="cat-panel-desc">A self-built Security Operations Center (SOC) lab used to simulate cyber attacks, monitor endpoint activity, investigate security alerts, and strengthen hands-on detection and incident response skills using Wazuh, Sysmon, and Atomic Red Team.</p>
         <div class="cat-panel-meta">
           <span class="cat-tag">Wazuh</span>
@@ -41,7 +42,7 @@ layout: home
           <span class="material-symbols-outlined cat-panel-icon">search_insights</span>
           <span class="cat-panel-num">02</span>
         </div>
-        <h3 class="cat-panel-title">Sherlock Rooms</h3>
+        <h3 class="cat-panel-title sticker-subtitle" data-sticker>Sherlock Rooms</h3>
         <p class="cat-panel-desc">In-depth investigation write-ups for complex blue-team scenarios focusing on host-based forensics and threat hunting.</p>
         <div class="cat-panel-meta">
           <span class="cat-tag">DFIR</span>
@@ -57,7 +58,7 @@ layout: home
           <span class="material-symbols-outlined cat-panel-icon">code</span>
           <span class="cat-panel-num">03</span>
         </div>
-        <h3 class="cat-panel-title">Python Tools</h3>
+        <h3 class="cat-panel-title sticker-subtitle" data-sticker>Python Tools</h3>
         <p class="cat-panel-desc">Custom security tooling for log analysis, network scanning, packet manipulation, and automation.</p>
         <div class="cat-panel-meta">
           <span class="cat-tag">Python</span>

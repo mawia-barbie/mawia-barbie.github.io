@@ -3,6 +3,7 @@ title: About
 icon: fas fa-user
 order: 1
 layout: home
+sticker: true
 ---
 
 <div class="about-page-root" style="min-height:100vh; display:flex; align-items:flex-start; justify-content:center; padding:80px 20px 40px; width:100%;">
@@ -13,7 +14,7 @@ layout: home
       <div class="about-card-inner">
         <div class="term-section-header">
           <span class="term-section-badge">// professional_summary</span>
-          <h2>Summary.sys</h2>
+          <h2 class="sticker-title" data-sticker>Summary.sys</h2>
         </div>
 
         <!-- Terminal-style identity output -->
@@ -54,7 +55,7 @@ layout: home
       <div class="about-card-inner">
         <div class="term-section-header">
           <span class="term-section-badge">// credentials</span>
-          <h2>Credentials.cer</h2>
+          <h2 class="sticker-title" data-sticker>Credentials.cer</h2>
         </div>
 
         <div class="cert-list">
@@ -98,7 +99,7 @@ layout: home
       <div class="about-card-inner">
         <div class="term-section-header">
           <span class="term-section-badge">// tool_kit</span>
-          <h2>Tool_Kit.bin</h2>
+          <h2 class="sticker-title" data-sticker>Tool_Kit.bin</h2>
         </div>
         <div class="skills-cloud">
           <span class="skill-tag">Splunk</span>

@@ -3,383 +3,169 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <!--
+      Content-Security-Policy (meta form — GitHub Pages cannot send custom headers).
+      Everything is self-hosted except the Google Fonts stylesheet/font files.
+      'unsafe-inline' is required by the inline styles/scripts of this home page.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' blob:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'"
+    />
     <title>{{ page.title | default: site.title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      rel="stylesheet"
-      href="{{ '/assets/css/jekyll-theme-chirpy.css' | relative_url }}"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap"
-      rel="stylesheet"
-    />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Bubblegum+Sans&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&family=Playfair+Display:ital,wght@1,500;1,600&display=swap"
       rel="stylesheet"
     />
     <style>
-      /* ── Global Design Tokens: Mauve Terminal Theme ── */
       :root {
-        --mauve: #c9a0dc;
-        --mauve-light: #e6c8f0;
-        --mauve-dark: #9b6fa0;
-        --mauve-glow: rgba(201, 160, 220, 0.35);
-        --terminal-bg: #0d0b14;
-        --bg-dark: #0f0d1a;
-        --bg-card: rgba(201, 160, 220, 0.04);
-        --on-background: #e5e1e4;
-        --muted: #c4b0cc;
-
-        --neon-pink: var(--mauve);
-        --neon-blue: #22d3ee;
-        --neon-purple: #8b5cf6;
-
-        --primary: var(--mauve);
+        --ink: #2d1b24;
+        --plum: #4a1230;
+        --magenta: #d6156f;
       }
 
-      html, body {
-        height: 100%;
+      html,
+      body {
         margin: 0;
         padding: 0;
-        color: var(--on-background);
-        background-color: var(--bg-dark);
-        scroll-behavior: smooth;
+        min-height: 100%;
       }
-
+      html {
+        overflow-x: hidden;
+        background: #fff8f3;
+      }
       body {
-        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-        line-height: 1.35;
+        background: #fff8f3;
+        color: var(--ink);
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        line-height: 1.4;
+        overflow-x: hidden;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
 
-      .font-mono, code, pre, kbd, .label-mono {
-        font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, monospace !important;
+      /* Theme chrome is not used on the standalone home layout. */
+      #sidebar,
+      #mask,
+      #sidebar-trigger,
+      .sidebar-bottom {
+        display: none !important;
       }
 
-      .site-viewport {
-        display: flex;
-        min-height: 100vh;
-        width: 100%;
-        position: relative;
-      }
-
-      h1, h2, h3, h4 { color: var(--mauve-light) !important; }
-      p { color: var(--muted); }
-      a, a:link, a:visited { color: var(--mauve) !important; text-decoration: none !important; }
-      a:hover { color: var(--mauve-light) !important; }
-
-      ::selection { background: rgba(201, 160, 220, 0.2); color: #fff; }
-
-      /* ── BOOT SCREEN ── */
-      #boot-screen {
-        position: fixed;
-        inset: 0;
-        z-index: 9999;
-        background: #07060b;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: "JetBrains Mono", monospace;
-        color: var(--mauve);
-        transition: opacity 0.8s ease;
-      }
-      #boot-screen.hidden {
-        opacity: 0;
-        pointer-events: none;
-      }
-
-      .boot-terminal {
-        width: min(720px, 90vw);
-        background: rgba(13, 11, 20, 0.95);
-        border: 1px solid rgba(201, 160, 220, 0.15);
-        border-radius: 12px;
-        overflow: hidden;
-        box-shadow: 0 0 60px rgba(201, 160, 220, 0.06), inset 0 0 60px rgba(201, 160, 220, 0.02);
-      }
-
-      .boot-header {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        padding: 12px 16px;
-        background: rgba(201, 160, 220, 0.04);
-        border-bottom: 1px solid rgba(201, 160, 220, 0.08);
-      }
-      .boot-dot {
-        width: 10px; height: 10px;
-        border-radius: 50%;
-      }
-      .boot-dot.red { background: #ff5f56; }
-      .boot-dot.yellow { background: #ffbd2e; }
-      .boot-dot.green { background: #27c93f; }
-      .boot-title {
-        font-size: 11px;
-        color: rgba(201, 160, 220, 0.4);
-        margin-left: 8px;
-        letter-spacing: 0.5px;
-      }
-
-      .boot-body {
-        padding: 24px 28px;
-        min-height: 340px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-      }
-
-      .boot-line {
-        font-size: 13px;
-        line-height: 1.7;
-        opacity: 0;
-        animation: bootFadeIn 0.3s forwards;
-      }
-      .boot-line .boot-ok { color: #27c93f; }
-      .boot-line .boot-info { color: rgba(201, 160, 220, 0.5); }
-      .boot-line .boot-warn { color: #ffbd2e; }
-      .boot-line .boot-highlight { color: var(--mauve-light); text-shadow: 0 0 12px rgba(201,160,220,0.3); }
-
-      .boot-progress-container {
-        margin: 10px 0;
-        width: 100%;
-        height: 4px;
-        background: rgba(201, 160, 220, 0.08);
-        border-radius: 4px;
-        overflow: hidden;
-      }
-      .boot-progress-bar {
-        height: 100%;
-        width: 0%;
-        background: linear-gradient(90deg, var(--mauve-dark), var(--mauve));
-        border-radius: 4px;
-        transition: width 0.3s ease;
-        box-shadow: 0 0 12px rgba(201, 160, 220, 0.3);
-      }
-
-      @keyframes bootFadeIn {
-        to { opacity: 1; }
-      }
-
-      @keyframes bootPulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.3; }
-      }
-      .boot-cursor {
-        display: inline-block;
-        width: 8px;
-        height: 15px;
-        background: var(--mauve);
-        animation: bootPulse 0.8s infinite;
-        vertical-align: middle;
-        margin-left: 4px;
-      }
-
-      .boot-status {
-        margin-top: 16px;
-        font-size: 12px;
-        color: rgba(201, 160, 220, 0.3);
-        text-align: right;
-      }
-
-      @media (max-width: 600px) {
-        .boot-body { padding: 16px; min-height: 260px; }
-        .boot-line { font-size: 11px; }
-      }
-
-      /* ── Navigation ── */
-      .top-nav {
+      .gm-top {
         position: absolute;
-        top: 18px;
-        right: 36px;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
         display: flex;
-        gap: 10px;
         align-items: center;
-        z-index: 60;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 22px clamp(20px, 5.5vw, 80px);
       }
-      .top-nav a {
-        color: rgba(230, 237, 243, 0.8);
-        border: 1px solid rgba(201, 160, 220, 0.08);
-        padding: 7px 11px;
-        border-radius: 6px;
-        font-size: 12px;
+      .gm-brand {
+        font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+        font-size: 20px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
         text-decoration: none;
-        transition: all 160ms ease;
-        background: rgba(13, 11, 20, 0.5);
-        backdrop-filter: blur(8px);
-        font-family: "JetBrains Mono", monospace;
-        letter-spacing: 0.5px;
+        color: var(--ink);
       }
-      .top-nav a:hover {
-        color: var(--mauve-light);
-        box-shadow: 0 8px 30px rgba(201, 160, 220, 0.1);
-        transform: translateY(-2px);
-        border-color: rgba(201, 160, 220, 0.2);
+      .gm-brand span {
+        color: #ff2f8e;
+      }
+      .gm-links {
+        display: flex;
+        align-items: center;
+        gap: clamp(14px, 2.4vw, 30px);
+      }
+      .gm-links a {
+        padding: 7px 14px;
+        border: 1.5px solid var(--ink);
+        border-radius: 999px;
+        background: #fffdfa;
+        box-shadow: 2px 2px 0 var(--ink);
+        color: var(--ink);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        transition: color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+      }
+      .gm-links a:hover {
+        color: var(--magenta);
+        border-color: var(--ink);
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--ink);
+      }
+      .gm-brand:focus-visible,
+      .gm-links a:focus-visible {
+        outline: 2px solid var(--magenta);
+        outline-offset: 4px;
       }
 
-      /* ── Utility ── */
-      #sidebar, #mask, #sidebar-trigger, .sidebar-bottom { display: none !important; }
-      #main-wrapper, #main-wrapper .container, .site-viewport > :not(.top-nav) {
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 0 !important;
+      @media (max-width: 560px) {
+        .gm-top {
+          padding: 16px 20px;
+        }
+        .gm-brand {
+          font-size: 17px;
+        }
+        .gm-links {
+          gap: 10px;
+        }
+        .gm-links a {
+          padding: 5px 9px;
+          font-size: 10.5px;
+          letter-spacing: 0.1em;
+        }
       }
-      body[sidebar-display] { padding-left: 0 !important; }
 
-      @media (max-width: 900px) {
-        .site-viewport { flex-direction: column; }
-        .top-nav { right: 16px; top: 12px; gap: 6px; }
-        .top-nav a { font-size: 11px; padding: 5px 8px; }
+      @media (max-width: 400px) {
+        .gm-top {
+          padding: 14px 14px;
+          gap: 8px;
+        }
+        .gm-brand {
+          font-size: 14px;
+          letter-spacing: 0.1em;
+        }
+        .gm-links {
+          gap: 7px;
+        }
+        .gm-links a {
+          padding: 4px 7px;
+          font-size: 9.5px;
+          letter-spacing: 0.06em;
+        }
       }
     </style>
+    {% unless page.url == '/' %}
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="{{ '/assets/css/inner-light.css' | relative_url }}" />
+    {% endunless %}
+    {% if page.sticker %}
+    <script src="{{ '/assets/js/sticker-title.js' | relative_url }}" defer></script>
+    {% endif %}
   </head>
-  <body>
-    <!-- ── BOOT SEQUENCE OVERLAY ── -->
-    <div id="boot-screen" role="alert" aria-label="System booting">
-      <div class="boot-terminal">
-        <div class="boot-header">
-          <span class="boot-dot red"></span>
-          <span class="boot-dot yellow"></span>
-          <span class="boot-dot green"></span>
-          <span class="boot-title">GRACE_MAWIA.EXE — boot sequence</span>
-        </div>
-        <div class="boot-body" id="boot-body">
-          <div class="boot-line"><span class="boot-ok">[  OK  ]</span> <span class="boot-info">Bios version 2.4.1 (x86_64)</span></div>
-          <div class="boot-line"><span class="boot-ok">[  OK  ]</span> <span class="boot-info">Initializing system core...</span></div>
-          <div class="boot-line"><span class="boot-ok">[  OK  ]</span> <span class="boot-info">Mounting encrypted partitions...</span></div>
-          <div class="boot-line"><span class="boot-ok">[  OK  ]</span> <span class="boot-info">Starting network interfaces — eth0: link up</span></div>
-          <div class="boot-line"><span class="boot-ok">[  OK  ]</span> <span class="boot-info">Establishing secure tunnel [TOR]...</span></div>
-          <div class="boot-line"><span class="boot-ok">[  OK  ]</span> <span class="boot-info">Decrypting identity payload...</span></div>
-          <div class="boot-line" style="margin-top: 6px;">
-            <span class="boot-ok">[  OK  ]</span> <span class="boot-highlight">Loading GRACE_MAWIA.profile...</span>
-          </div>
-          <div class="boot-progress-container">
-            <div class="boot-progress-bar" id="boot-progress-bar"></div>
-          </div>
-          <div class="boot-line" id="boot-auth-line" style="display:none;">
-            <span style="color:#ffbd2e">>>> AUTHENTICATING...</span>
-          </div>
-          <div class="boot-line" id="boot-access-line" style="display:none;">
-            <span class="boot-highlight">>>> ACCESS GRANTED</span>
-          </div>
-          <div class="boot-line" id="boot-ready-line" style="display:none;">
-            <span class="boot-info">Welcome, visitor. System initialized.</span><span class="boot-cursor"></span>
-          </div>
-        </div>
-        <div class="boot-status">_</div>
+  <body class="{% if page.url == '/' %}home-page{% else %}inner-page{% endif %}">
+    <nav class="gm-top" aria-label="Primary">
+      <a class="gm-brand" href="{{ '/' | relative_url }}">grace<span>.</span></a>
+      <div class="gm-links">
+        <a class="gm-home-btn" href="{{ '/' | relative_url }}" aria-label="Home">Home</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/categories/' | relative_url }}">Projects</a>
+        <a href="{{ '/tags/' | relative_url }}">Tags</a>
       </div>
-    </div>
+    </nav>
 
-    <div class="site-viewport">
-      <!-- Top navigation -->
-      <nav class="top-nav" aria-label="Top navigation">
-        <a href="/">~/home</a>
-        <a href="/about/">~/about</a>
-        <a href="/categories/">~/projects</a>
-        <a href="/tags/">~/tags</a>
-      </nav>
-
-      {{ content }}
-    </div>
-
-    <!-- ── BOOT SEQUENCE SCRIPT ── -->
-    <script>
-      document.addEventListener("DOMContentLoaded", function bootSequence() {
-        // Only run boot animation on the home page and only once per session
-        if (window.location.pathname !== '/' && window.location.pathname !== '/index.html') {
-          // Not on home page — hide boot screen immediately
-          var bs = document.getElementById("boot-screen");
-          if (bs) { bs.style.display = 'none'; bs.remove(); }
-          document.dispatchEvent(new Event("bootComplete"));
-          return;
-        }
-
-        // Check if boot has already played this session
-        if (sessionStorage.getItem('bootDone')) {
-          var bs = document.getElementById("boot-screen");
-          if (bs) { bs.style.display = 'none'; bs.remove(); }
-          document.dispatchEvent(new Event("bootComplete"));
-          return;
-        }
-
-        // Mark boot as done so it won't replay
-        sessionStorage.setItem('bootDone', 'true');
-
-        const bootScreen = document.getElementById("boot-screen");
-        const progressBar = document.getElementById("boot-progress-bar");
-        const authLine = document.getElementById("boot-auth-line");
-        const accessLine = document.getElementById("boot-access-line");
-        const readyLine = document.getElementById("boot-ready-line");
-        const topNav = document.querySelector(".top-nav");
-
-        // Hide all content behind boot screen
-        if (topNav) topNav.style.opacity = "0";
-
-        let progress = 0;
-
-        function advanceProgress(target, delay) {
-          return new Promise(function (resolve) {
-            setTimeout(function () {
-              progress = target;
-              if (progressBar) progressBar.style.width = progress + "%";
-              resolve();
-            }, delay);
-          });
-        }
-
-        async function runBoot() {
-          await advanceProgress(8, 400);
-          await advanceProgress(18, 500);
-          await advanceProgress(32, 600);
-          await advanceProgress(45, 400);
-          await advanceProgress(58, 700);
-          await advanceProgress(72, 500);
-          await advanceProgress(88, 800);
-
-          // Show auth line
-          if (authLine) {
-            authLine.style.display = "block";
-            authLine.style.opacity = "0";
-            authLine.style.animation = "bootFadeIn 0.4s forwards";
-          }
-
-          await advanceProgress(92, 1000);
-
-          // Show access granted
-          if (accessLine) {
-            accessLine.style.display = "block";
-            accessLine.style.opacity = "0";
-            accessLine.style.animation = "bootFadeIn 0.3s forwards";
-          }
-
-          await advanceProgress(100, 600);
-
-          // Show ready
-          if (readyLine) {
-            readyLine.style.display = "block";
-            readyLine.style.opacity = "0";
-            readyLine.style.animation = "bootFadeIn 0.4s forwards";
-          }
-
-          // Hold for a moment, then fade out
-          await new Promise(function (r) { setTimeout(r, 1200); });
-
-          if (bootScreen) bootScreen.classList.add("hidden");
-          if (topNav) {
-            topNav.style.opacity = "1";
-            topNav.style.transition = "opacity 0.8s ease";
-          }
-
-          // Remove boot screen from DOM after transition
-          setTimeout(function () {
-            if (bootScreen) bootScreen.remove();
-          }, 1000);
-
-          // Dispatch event so any listeners know boot is done
-          document.dispatchEvent(new Event("bootComplete"));
-        }
-
-        // Start boot after a tiny delay to ensure DOM ready
-        setTimeout(runBoot, 200);
-      });
-    </script>
+    {{ content }}
   </body>
 </html>

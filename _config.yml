@@ -199,6 +199,7 @@ compress_html:
 
 exclude:
   - "*.gem"
+  - "model*.glb" # local source avatar, not published (processed copy lives in assets/models)
   - "*.gemspec"
   - docs
   - tools
