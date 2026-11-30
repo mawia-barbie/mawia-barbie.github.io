@@ -22,8 +22,8 @@
     </ul>
 
     <h1 class="gm-title" id="gm-title">
-      <span class="gm-title-line1">Security,</span>
-      <span class="gm-title-line2">now with a creative edge.</span>
+      <span class="gm-title-line1">Curiosity is my</span>
+      <span class="gm-title-line2">favorite exploit.</span>
       <svg class="gm-squiggle" viewBox="0 0 320 14" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <path
           d="M2 9 L18 4 L34 9 L50 4 L66 9 L82 4 L98 9 L114 4 L130 9 L146 4 L162 9 L178 4 L194 9 L210 4 L226 9 L242 4 L258 9 L274 4 L290 9 L306 4 L318 8"
@@ -37,7 +37,7 @@
     </h1>
 
     <p class="gm-bio">
-      I'm Grace, a cybersecurity specialist. I hunt threats, dissect evidence, and turn messy logs into
+      I'm Grace, a cybersecurity analyst. I hunt threats, dissect evidence, and turn messy logs into
       stories that make sense — with a pink keyboard and a purple terminal.
     </p>
 
@@ -74,7 +74,7 @@
   </section>
 
   <section class="gm-stage" aria-label="3D avatar of Grace">
-    <div class="gm-bubble" role="note">Hi, I'm Grace, a cybersecurity specialist.</div>
+    <div class="gm-bubble" role="note">Hi, I'm Grace, a cybersecurity analyst.</div>
 
     <div class="gm-stage-inner">
       <div class="gm-ground" aria-hidden="true"></div>
