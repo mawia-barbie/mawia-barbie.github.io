@@ -37,7 +37,7 @@
     </h1>
 
     <p class="gm-bio">
-      I'm Grace, a cybersecurity analyst. I hunt threats, dissect evidence, and turn messy logs into
+      I'm Grace mawia , a cybersecurity analyst. I hunt threats, dissect evidence, and turn messy logs into
       stories that make sense — with a pink keyboard and a purple terminal.
     </p>
 
@@ -74,7 +74,7 @@
   </section>
 
   <section class="gm-stage" aria-label="3D avatar of Grace">
-    <div class="gm-bubble" role="note">Hi, I'm Grace, a cybersecurity analyst.</div>
+    <div class="gm-bubble" role="note">Hi, I'm Grace mawia, a cybersecurity analyst.</div>
 
     <div class="gm-stage-inner">
       <div class="gm-ground" aria-hidden="true"></div>
